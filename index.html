@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kanto — 151 Primera Generación</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Capa de fondo con imagen de assets/ y viñeta sutil -->
+  <div class="bg-layer" aria-hidden="true">
+    <img id="bgImage" src="assets/background.png" alt="" class="bg-image" />
+    <div class="bg-overlay"></div>
+  </div>
+
+  <div class="app-shell">
+    <!-- Encabezado estilo tablero de Kanto -->
+    <header class="top-banner">
+      <div class="brand-group">
+        <div class="pokeball-badge" aria-hidden="true">
+          <span class="pokeball-center"></span>
+        </div>
+        <div class="title-stack">
+          <h1 class="main-title">KANTO <span class="title-divider">•</span> <span class="title-sub">151 PRIMERA GENERACIÓN</span></h1>
+          <p class="hint-text">Busca el nombre exacto para revelar o haz <strong>clic derecho</strong> en cualquier recuadro para alternar</p>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <div class="counter-pill" id="counterPill" aria-live="polite">
+          <span class="counter-value" id="counterText">0/151 revelados</span>
+        </div>
+
+        <form class="search-form" id="searchForm" autocomplete="off">
+          <div class="search-input-wrap">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input
+              type="text"
+              id="searchInput"
+              class="search-input"
+              placeholder="Buscar Pokémon (ej. Bulbasaur)..."
+              aria-label="Buscar Pokémon por nombre exacto"
+            />
+          </div>
+          <button type="submit" class="btn-submit" id="btnSubmit">ENVIAR</button>
+        </form>
+      </div>
+    </header>
+
+    <!-- Barra de estado / feedback -->
+    <div class="status-bar">
+      <span class="status-message" id="statusMessage">Cargando list_Kanto.json...</span>
+      <div class="file-actions">
+        <button type="button" class="btn-ghost" id="btnImportJson">Cargar JSON</button>
+        <button type="button" class="btn-ghost" id="btnExportJson">Descargar list_Kanto.json</button>
+        <input type="file" id="jsonFileInput" accept=".json,application/json" hidden />
+      </div>
+    </div>
+
+    <!-- Tablero de 151 recuadros -->
+    <main class="board-container">
+      <section class="pokedex-grid" id="pokedexGrid" aria-label="Tablero de 151 Pokémon de Kanto"></section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

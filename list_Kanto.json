@@ -1,0 +1,908 @@
+[
+    {
+        "numero": 1,
+        "nombre": "Bulbasaur",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1.png",
+        "estado": false
+    },
+    {
+        "numero": 2,
+        "nombre": "Ivysaur",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/2.png",
+        "estado": false
+    },
+    {
+        "numero": 3,
+        "nombre": "Venusaur",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/3.png",
+        "estado": false
+    },
+    {
+        "numero": 4,
+        "nombre": "Charmander",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/4.png",
+        "estado": false
+    },
+    {
+        "numero": 5,
+        "nombre": "Charmeleon",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/5.png",
+        "estado": false
+    },
+    {
+        "numero": 6,
+        "nombre": "Charizard",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/6.png",
+        "estado": false
+    },
+    {
+        "numero": 7,
+        "nombre": "Squirtle",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/7.png",
+        "estado": false
+    },
+    {
+        "numero": 8,
+        "nombre": "Wartortle",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/8.png",
+        "estado": false
+    },
+    {
+        "numero": 9,
+        "nombre": "Blastoise",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/9.png",
+        "estado": false
+    },
+    {
+        "numero": 10,
+        "nombre": "Caterpie",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/10.png",
+        "estado": false
+    },
+    {
+        "numero": 11,
+        "nombre": "Metapod",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/11.png",
+        "estado": false
+    },
+    {
+        "numero": 12,
+        "nombre": "Butterfree",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/12.png",
+        "estado": false
+    },
+    {
+        "numero": 13,
+        "nombre": "Weedle",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/13.png",
+        "estado": false
+    },
+    {
+        "numero": 14,
+        "nombre": "Kakuna",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/14.png",
+        "estado": false
+    },
+    {
+        "numero": 15,
+        "nombre": "Beedrill",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/15.png",
+        "estado": false
+    },
+    {
+        "numero": 16,
+        "nombre": "Pidgey",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/16.png",
+        "estado": false
+    },
+    {
+        "numero": 17,
+        "nombre": "Pidgeotto",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/17.png",
+        "estado": false
+    },
+    {
+        "numero": 18,
+        "nombre": "Pidgeot",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/18.png",
+        "estado": false
+    },
+    {
+        "numero": 19,
+        "nombre": "Rattata",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/19.png",
+        "estado": false
+    },
+    {
+        "numero": 20,
+        "nombre": "Raticate",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/20.png",
+        "estado": false
+    },
+    {
+        "numero": 21,
+        "nombre": "Spearow",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/21.png",
+        "estado": false
+    },
+    {
+        "numero": 22,
+        "nombre": "Fearow",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/22.png",
+        "estado": false
+    },
+    {
+        "numero": 23,
+        "nombre": "Ekans",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/23.png",
+        "estado": false
+    },
+    {
+        "numero": 24,
+        "nombre": "Arbok",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/24.png",
+        "estado": false
+    },
+    {
+        "numero": 25,
+        "nombre": "Pikachu",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/25.png",
+        "estado": false
+    },
+    {
+        "numero": 26,
+        "nombre": "Raichu",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/26.png",
+        "estado": false
+    },
+    {
+        "numero": 27,
+        "nombre": "Sandshrew",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/27.png",
+        "estado": false
+    },
+    {
+        "numero": 28,
+        "nombre": "Sandslash",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/28.png",
+        "estado": false
+    },
+    {
+        "numero": 29,
+        "nombre": "Nidoran♀",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/29.png",
+        "estado": false
+    },
+    {
+        "numero": 30,
+        "nombre": "Nidorina",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/30.png",
+        "estado": false
+    },
+    {
+        "numero": 31,
+        "nombre": "Nidoqueen",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/31.png",
+        "estado": false
+    },
+    {
+        "numero": 32,
+        "nombre": "Nidoran♂",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/32.png",
+        "estado": false
+    },
+    {
+        "numero": 33,
+        "nombre": "Nidorino",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/33.png",
+        "estado": false
+    },
+    {
+        "numero": 34,
+        "nombre": "Nidoking",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/34.png",
+        "estado": false
+    },
+    {
+        "numero": 35,
+        "nombre": "Clefairy",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/35.png",
+        "estado": false
+    },
+    {
+        "numero": 36,
+        "nombre": "Clefable",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/36.png",
+        "estado": false
+    },
+    {
+        "numero": 37,
+        "nombre": "Vulpix",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/37.png",
+        "estado": false
+    },
+    {
+        "numero": 38,
+        "nombre": "Ninetales",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/38.png",
+        "estado": false
+    },
+    {
+        "numero": 39,
+        "nombre": "Jigglypuff",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/39.png",
+        "estado": false
+    },
+    {
+        "numero": 40,
+        "nombre": "Wigglytuff",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/40.png",
+        "estado": false
+    },
+    {
+        "numero": 41,
+        "nombre": "Zubat",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/41.png",
+        "estado": false
+    },
+    {
+        "numero": 42,
+        "nombre": "Golbat",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/42.png",
+        "estado": false
+    },
+    {
+        "numero": 43,
+        "nombre": "Oddish",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/43.png",
+        "estado": false
+    },
+    {
+        "numero": 44,
+        "nombre": "Gloom",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/44.png",
+        "estado": false
+    },
+    {
+        "numero": 45,
+        "nombre": "Vileplume",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/45.png",
+        "estado": false
+    },
+    {
+        "numero": 46,
+        "nombre": "Paras",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/46.png",
+        "estado": false
+    },
+    {
+        "numero": 47,
+        "nombre": "Parasect",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/47.png",
+        "estado": false
+    },
+    {
+        "numero": 48,
+        "nombre": "Venonat",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/48.png",
+        "estado": false
+    },
+    {
+        "numero": 49,
+        "nombre": "Venomoth",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/49.png",
+        "estado": false
+    },
+    {
+        "numero": 50,
+        "nombre": "Diglett",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/50.png",
+        "estado": false
+    },
+    {
+        "numero": 51,
+        "nombre": "Dugtrio",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/51.png",
+        "estado": false
+    },
+    {
+        "numero": 52,
+        "nombre": "Meowth",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/52.png",
+        "estado": false
+    },
+    {
+        "numero": 53,
+        "nombre": "Persian",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/53.png",
+        "estado": false
+    },
+    {
+        "numero": 54,
+        "nombre": "Psyduck",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/54.png",
+        "estado": false
+    },
+    {
+        "numero": 55,
+        "nombre": "Golduck",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/55.png",
+        "estado": false
+    },
+    {
+        "numero": 56,
+        "nombre": "Mankey",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/56.png",
+        "estado": false
+    },
+    {
+        "numero": 57,
+        "nombre": "Primeape",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/57.png",
+        "estado": false
+    },
+    {
+        "numero": 58,
+        "nombre": "Growlithe",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/58.png",
+        "estado": false
+    },
+    {
+        "numero": 59,
+        "nombre": "Arcanine",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/59.png",
+        "estado": false
+    },
+    {
+        "numero": 60,
+        "nombre": "Poliwag",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/60.png",
+        "estado": false
+    },
+    {
+        "numero": 61,
+        "nombre": "Poliwhirl",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/61.png",
+        "estado": false
+    },
+    {
+        "numero": 62,
+        "nombre": "Poliwrath",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/62.png",
+        "estado": false
+    },
+    {
+        "numero": 63,
+        "nombre": "Abra",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/63.png",
+        "estado": false
+    },
+    {
+        "numero": 64,
+        "nombre": "Kadabra",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/64.png",
+        "estado": false
+    },
+    {
+        "numero": 65,
+        "nombre": "Alakazam",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/65.png",
+        "estado": false
+    },
+    {
+        "numero": 66,
+        "nombre": "Machop",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/66.png",
+        "estado": false
+    },
+    {
+        "numero": 67,
+        "nombre": "Machoke",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/67.png",
+        "estado": false
+    },
+    {
+        "numero": 68,
+        "nombre": "Machamp",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/68.png",
+        "estado": false
+    },
+    {
+        "numero": 69,
+        "nombre": "Bellsprout",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/69.png",
+        "estado": false
+    },
+    {
+        "numero": 70,
+        "nombre": "Weepinbell",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/70.png",
+        "estado": false
+    },
+    {
+        "numero": 71,
+        "nombre": "Victreebel",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/71.png",
+        "estado": false
+    },
+    {
+        "numero": 72,
+        "nombre": "Tentacool",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/72.png",
+        "estado": false
+    },
+    {
+        "numero": 73,
+        "nombre": "Tentacruel",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/73.png",
+        "estado": false
+    },
+    {
+        "numero": 74,
+        "nombre": "Geodude",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/74.png",
+        "estado": false
+    },
+    {
+        "numero": 75,
+        "nombre": "Graveler",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/75.png",
+        "estado": false
+    },
+    {
+        "numero": 76,
+        "nombre": "Golem",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/76.png",
+        "estado": false
+    },
+    {
+        "numero": 77,
+        "nombre": "Ponyta",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/77.png",
+        "estado": false
+    },
+    {
+        "numero": 78,
+        "nombre": "Rapidash",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/78.png",
+        "estado": false
+    },
+    {
+        "numero": 79,
+        "nombre": "Slowpoke",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/79.png",
+        "estado": false
+    },
+    {
+        "numero": 80,
+        "nombre": "Slowbro",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/80.png",
+        "estado": false
+    },
+    {
+        "numero": 81,
+        "nombre": "Magnemite",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/81.png",
+        "estado": false
+    },
+    {
+        "numero": 82,
+        "nombre": "Magneton",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/82.png",
+        "estado": false
+    },
+    {
+        "numero": 83,
+        "nombre": "Farfetch'd",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/83.png",
+        "estado": false
+    },
+    {
+        "numero": 84,
+        "nombre": "Doduo",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/84.png",
+        "estado": false
+    },
+    {
+        "numero": 85,
+        "nombre": "Dodrio",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/85.png",
+        "estado": false
+    },
+    {
+        "numero": 86,
+        "nombre": "Seel",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/86.png",
+        "estado": false
+    },
+    {
+        "numero": 87,
+        "nombre": "Dewgong",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/87.png",
+        "estado": false
+    },
+    {
+        "numero": 88,
+        "nombre": "Grimer",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/88.png",
+        "estado": false
+    },
+    {
+        "numero": 89,
+        "nombre": "Muk",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/89.png",
+        "estado": false
+    },
+    {
+        "numero": 90,
+        "nombre": "Shellder",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/90.png",
+        "estado": false
+    },
+    {
+        "numero": 91,
+        "nombre": "Cloyster",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/91.png",
+        "estado": false
+    },
+    {
+        "numero": 92,
+        "nombre": "Gastly",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/92.png",
+        "estado": false
+    },
+    {
+        "numero": 93,
+        "nombre": "Haunter",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/93.png",
+        "estado": false
+    },
+    {
+        "numero": 94,
+        "nombre": "Gengar",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/94.png",
+        "estado": false
+    },
+    {
+        "numero": 95,
+        "nombre": "Onix",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/95.png",
+        "estado": false
+    },
+    {
+        "numero": 96,
+        "nombre": "Drowzee",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/96.png",
+        "estado": false
+    },
+    {
+        "numero": 97,
+        "nombre": "Hypno",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/97.png",
+        "estado": false
+    },
+    {
+        "numero": 98,
+        "nombre": "Krabby",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/98.png",
+        "estado": false
+    },
+    {
+        "numero": 99,
+        "nombre": "Kingler",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/99.png",
+        "estado": false
+    },
+    {
+        "numero": 100,
+        "nombre": "Voltorb",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/100.png",
+        "estado": false
+    },
+    {
+        "numero": 101,
+        "nombre": "Electrode",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/101.png",
+        "estado": false
+    },
+    {
+        "numero": 102,
+        "nombre": "Exeggcute",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/102.png",
+        "estado": false
+    },
+    {
+        "numero": 103,
+        "nombre": "Exeggutor",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/103.png",
+        "estado": false
+    },
+    {
+        "numero": 104,
+        "nombre": "Cubone",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/104.png",
+        "estado": false
+    },
+    {
+        "numero": 105,
+        "nombre": "Marowak",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/105.png",
+        "estado": false
+    },
+    {
+        "numero": 106,
+        "nombre": "Hitmonlee",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/106.png",
+        "estado": false
+    },
+    {
+        "numero": 107,
+        "nombre": "Hitmonchan",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/107.png",
+        "estado": false
+    },
+    {
+        "numero": 108,
+        "nombre": "Lickitung",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/108.png",
+        "estado": false
+    },
+    {
+        "numero": 109,
+        "nombre": "Koffing",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/109.png",
+        "estado": false
+    },
+    {
+        "numero": 110,
+        "nombre": "Weezing",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/110.png",
+        "estado": false
+    },
+    {
+        "numero": 111,
+        "nombre": "Rhyhorn",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/111.png",
+        "estado": false
+    },
+    {
+        "numero": 112,
+        "nombre": "Rhydon",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/112.png",
+        "estado": false
+    },
+    {
+        "numero": 113,
+        "nombre": "Chansey",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/113.png",
+        "estado": false
+    },
+    {
+        "numero": 114,
+        "nombre": "Tangela",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/114.png",
+        "estado": false
+    },
+    {
+        "numero": 115,
+        "nombre": "Kangaskhan",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/115.png",
+        "estado": false
+    },
+    {
+        "numero": 116,
+        "nombre": "Horsea",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/116.png",
+        "estado": false
+    },
+    {
+        "numero": 117,
+        "nombre": "Seadra",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/117.png",
+        "estado": false
+    },
+    {
+        "numero": 118,
+        "nombre": "Goldeen",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/118.png",
+        "estado": false
+    },
+    {
+        "numero": 119,
+        "nombre": "Seaking",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/119.png",
+        "estado": false
+    },
+    {
+        "numero": 120,
+        "nombre": "Staryu",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/120.png",
+        "estado": false
+    },
+    {
+        "numero": 121,
+        "nombre": "Starmie",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/121.png",
+        "estado": false
+    },
+    {
+        "numero": 122,
+        "nombre": "Mr. Mime",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/122.png",
+        "estado": false
+    },
+    {
+        "numero": 123,
+        "nombre": "Scyther",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/123.png",
+        "estado": false
+    },
+    {
+        "numero": 124,
+        "nombre": "Jynx",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/124.png",
+        "estado": false
+    },
+    {
+        "numero": 125,
+        "nombre": "Electabuzz",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/125.png",
+        "estado": false
+    },
+    {
+        "numero": 126,
+        "nombre": "Magmar",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/126.png",
+        "estado": false
+    },
+    {
+        "numero": 127,
+        "nombre": "Pinsir",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/127.png",
+        "estado": false
+    },
+    {
+        "numero": 128,
+        "nombre": "Tauros",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/128.png",
+        "estado": false
+    },
+    {
+        "numero": 129,
+        "nombre": "Magikarp",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/129.png",
+        "estado": false
+    },
+    {
+        "numero": 130,
+        "nombre": "Gyarados",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/130.png",
+        "estado": false
+    },
+    {
+        "numero": 131,
+        "nombre": "Lapras",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/131.png",
+        "estado": false
+    },
+    {
+        "numero": 132,
+        "nombre": "Ditto",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/132.png",
+        "estado": false
+    },
+    {
+        "numero": 133,
+        "nombre": "Eevee",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/133.png",
+        "estado": false
+    },
+    {
+        "numero": 134,
+        "nombre": "Vaporeon",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/134.png",
+        "estado": false
+    },
+    {
+        "numero": 135,
+        "nombre": "Jolteon",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/135.png",
+        "estado": false
+    },
+    {
+        "numero": 136,
+        "nombre": "Flareon",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/136.png",
+        "estado": false
+    },
+    {
+        "numero": 137,
+        "nombre": "Porygon",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/137.png",
+        "estado": false
+    },
+    {
+        "numero": 138,
+        "nombre": "Omanyte",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/138.png",
+        "estado": false
+    },
+    {
+        "numero": 139,
+        "nombre": "Omastar",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/139.png",
+        "estado": false
+    },
+    {
+        "numero": 140,
+        "nombre": "Kabuto",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/140.png",
+        "estado": false
+    },
+    {
+        "numero": 141,
+        "nombre": "Kabutops",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/141.png",
+        "estado": false
+    },
+    {
+        "numero": 142,
+        "nombre": "Aerodactyl",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/142.png",
+        "estado": false
+    },
+    {
+        "numero": 143,
+        "nombre": "Snorlax",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/143.png",
+        "estado": false
+    },
+    {
+        "numero": 144,
+        "nombre": "Articuno",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/144.png",
+        "estado": false
+    },
+    {
+        "numero": 145,
+        "nombre": "Zapdos",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/145.png",
+        "estado": false
+    },
+    {
+        "numero": 146,
+        "nombre": "Moltres",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/146.png",
+        "estado": false
+    },
+    {
+        "numero": 147,
+        "nombre": "Dratini",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/147.png",
+        "estado": false
+    },
+    {
+        "numero": 148,
+        "nombre": "Dragonair",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/148.png",
+        "estado": false
+    },
+    {
+        "numero": 149,
+        "nombre": "Dragonite",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/149.png",
+        "estado": false
+    },
+    {
+        "numero": 150,
+        "nombre": "Mewtwo",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/150.png",
+        "estado": false
+    },
+    {
+        "numero": 151,
+        "nombre": "Mew",
+        "imagen": "https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/151.png",
+        "estado": false
+    }
+]
