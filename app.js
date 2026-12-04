@@ -1,8 +1,39 @@
-const JSON_PATH = "list_Kanto.json";
-const STORAGE_KEY = "kanto_151_state_v1";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+import {
+  getFirestore,
+  collection,
+  doc,
+  updateDoc,
+  onSnapshot,
+  query,
+  orderBy
+} from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+// Reemplaza con los datos de tu app Web en Project settings -> Your apps
+const firebaseConfig = {
+  apiKey: "TU_API_KEY",
+  authDomain: "TU_PROYECTO.firebaseapp.com",
+  projectId: "TU_PROYECTO",
+  storageBucket: "TU_PROYECTO.firebasestorage.app",
+  messagingSenderId: "TU_SENDER_ID",
+  appId: "TU_APP_ID"
+};
+
+// Configuración modular por generación (puedes añadir johto, hoenn, etc. en el futuro)
+const GENERATIONS = {
+  kanto: {
+    title: "KANTO • 151 PRIMERA GENERACIÓN",
+    collection: "gen1_kanto",
+    background: "assets/background.png"
+  }
+};
+
+const params = new URLSearchParams(window.location.search);
+const activeGenKey = GENERATIONS[params.get("gen")] ? params.get("gen") : "kanto";
+const activeGen = GENERATIONS[activeGenKey];
 
 // Según el enunciado: al buscar el nombre exacto, "estado" pasa a false descubriendo imagen y nombre.
-// Si en tu JSON true significa descubierto y false oculto, cambia IS_HIDDEN_WHEN_TRUE a false.
+// Si en tu JSON/Firestore true significa descubierto y false oculto, cambia IS_HIDDEN_WHEN_TRUE a false.
 const IS_HIDDEN_WHEN_TRUE = true;
 
 const gridEl = document.getElementById("pokedexGrid");
@@ -11,10 +42,10 @@ const counterPillEl = document.getElementById("counterPill");
 const searchFormEl = document.getElementById("searchForm");
 const searchInputEl = document.getElementById("searchInput");
 const statusMsgEl = document.getElementById("statusMessage");
-const btnImportJsonEl = document.getElementById("btnImportJson");
-const btnExportJsonEl = document.getElementById("btnExportJson");
-const jsonFileInputEl = document.getElementById("jsonFileInput");
 const bgImageEl = document.getElementById("bgImage");
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
 
 let pokemonData = [];
 const cardRefs = new Map();
@@ -25,18 +56,6 @@ function isCardHidden(estado) {
 
 function setRevealedState(item, revealed) {
   item.estado = IS_HIDDEN_WHEN_TRUE ? !revealed : revealed;
-}
-
-function createDefaultList() {
-  return Array.from({ length: 151 }, (_, i) => {
-    const num = i + 1;
-    return {
-      numero: num,
-      nombre: `Pokemon_${num}`,
-      imagen: `https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/${num}.png`,
-      estado: IS_HIDDEN_WHEN_TRUE
-    };
-  });
 }
 
 function setStatus(message, type = "normal") {
@@ -56,29 +75,6 @@ function updateCounter(animate = false) {
     void counterPillEl.offsetWidth;
     counterPillEl.classList.add("bump");
   }
-}
-
-function persistState() {
-  try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(pokemonData));
-  } catch (err) {
-    console.warn("No se pudo guardar en localStorage:", err);
-  }
-}
-
-function downloadJsonFile() {
-  const blob = new Blob([JSON.stringify(pokemonData, null, 2)], {
-    type: "application/json;charset=utf-8"
-  });
-  const url = URL.createObjectURL(blob);
-  const a = document.createElement("a");
-  a.href = url;
-  a.download = "list_Kanto.json";
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
-  URL.revokeObjectURL(url);
-  setStatus("Archivo list_Kanto.json descargado con el estado actual.", "success");
 }
 
 function renderCardContent(cardEl, item, animateReveal = false) {
@@ -141,20 +137,26 @@ function buildGrid() {
 
     cardEl.append(numEl, spriteWrap, nameEl);
 
-    // Clic derecho para ocultar o mostrar el recuadro
-    cardEl.addEventListener("contextmenu", (e) => {
+    cardEl.addEventListener("contextmenu", async (e) => {
       e.preventDefault();
       const currentlyHidden = isCardHidden(item.estado);
-      setRevealedState(item, currentlyHidden);
-      renderCardContent(cardEl, item, currentlyHidden);
+      const nextRevealed = currentlyHidden;
+      setRevealedState(item, nextRevealed);
+      renderCardContent(cardEl, item, nextRevealed);
       updateCounter(true);
-      persistState();
-      setStatus(
-        currentlyHidden
-          ? `#${String(item.numero).padStart(3, "0")} ${item.nombre} revelado.`
-          : `#${String(item.numero).padStart(3, "0")} ${item.nombre} ocultado.`,
-        "success"
-      );
+
+      try {
+        await updatePokemonEstadoInFirestore(item);
+        setStatus(
+          `#${String(item.numero).padStart(3, "0")} ${item.nombre} ${
+            nextRevealed ? "revelado" : "ocultado"
+          } en Firestore.`,
+          "success"
+        );
+      } catch (err) {
+        console.error(err);
+        setStatus(`Error al guardar en Firestore: ${err.message}`, "error");
+      }
     });
 
     renderCardContent(cardEl, item, false);
@@ -163,16 +165,22 @@ function buildGrid() {
   });
 }
 
-function handleSearch(e) {
+async function updatePokemonEstadoInFirestore(item) {
+  const docId = item._docId || String(item.numero).padStart(3, "0");
+  const docRef = doc(db, activeGen.collection, docId);
+  await updateDoc(docRef, { estado: item.estado });
+}
+
+async function handleSearch(e) {
   e.preventDefault();
-  const query = searchInputEl.value.trim().toLowerCase();
-  if (!query) {
+  const queryText = searchInputEl.value.trim().toLowerCase();
+  if (!queryText) {
     setStatus("Escribe el nombre exacto de un Pokémon para buscar.", "error");
     return;
   }
 
   const match = pokemonData.find(
-    (p) => String(p.nombre || "").trim().toLowerCase() === query
+    (p) => String(p.nombre || "").trim().toLowerCase() === queryText
   );
 
   if (!match) {
@@ -191,84 +199,43 @@ function handleSearch(e) {
   }
 
   updateCounter(true);
-  persistState();
   searchInputEl.value = "";
-  setStatus(`¡Descubierto #${String(match.numero).padStart(3, "0")} ${match.nombre}!`, "success");
-}
 
-async function loadInitialData() {
   try {
-    const response = await fetch(`${JSON_PATH}?t=${Date.now()}`, { cache: "no-store" });
-    if (!response.ok) {
-      throw new Error(`HTTP ${response.status}`);
-    }
-    const parsed = await response.json();
-    if (!Array.isArray(parsed) || parsed.length === 0) {
-      throw new Error("El JSON no contiene un arreglo válido.");
-    }
-
-    // Si hay cambios guardados en localStorage para el mismo conjunto, los respetamos
-    const savedRaw = localStorage.getItem(STORAGE_KEY);
-    if (savedRaw) {
-      try {
-        const savedList = JSON.parse(savedRaw);
-        if (Array.isArray(savedList) && savedList.length === parsed.length) {
-          const savedByNum = new Map(savedList.map((s) => [s.numero, s]));
-          pokemonData = parsed.map((item) => {
-            const saved = savedByNum.get(item.numero);
-            return saved ? { ...item, estado: saved.estado } : item;
-          });
-          setStatus(`Cargado ${JSON_PATH} (${pokemonData.length} recuadros).`, "success");
-          return;
-        }
-      } catch (_) {
-        // Ignorar localStorage corrupto
-      }
-    }
-
-    pokemonData = parsed;
-    persistState();
-    setStatus(`Cargado ${JSON_PATH} (${pokemonData.length} recuadros).`, "success");
+    await updatePokemonEstadoInFirestore(match);
+    setStatus(`¡Descubierto #${String(match.numero).padStart(3, "0")} ${match.nombre}!`, "success");
   } catch (err) {
-    console.warn("No se pudo leer list_Kanto.json por fetch:", err);
-    pokemonData = createDefaultList();
-    setStatus(
-      "No se encontró list_Kanto.json (o se abrió con file://). Usando plantilla de 151; puedes cargar tu JSON.",
-      "error"
-    );
+    console.error(err);
+    setStatus(`Revelado en pantalla, pero falló al guardar en Firestore: ${err.message}`, "error");
   }
 }
 
-bgImageEl.addEventListener("error", () => {
-  bgImageEl.style.display = "none";
-});
+function subscribeToFirestore() {
+  if (bgImageEl && activeGen.background) {
+    bgImageEl.src = activeGen.background;
+  }
+
+  setStatus(`Conectando con Firestore (${activeGen.collection})...`);
+  const q = query(collection(db, activeGen.collection), orderBy("numero", "asc"));
+
+  onSnapshot(
+    q,
+    (snapshot) => {
+      const firstLoad = pokemonData.length === 0;
+      pokemonData = snapshot.docs.map((d) => ({
+        _docId: d.id,
+        ...d.data()
+      }));
+      buildGrid();
+      updateCounter(!firstLoad);
+      setStatus(`Sincronizado con ${activeGen.collection} (${pokemonData.length} Pokémon).`, "success");
+    },
+    (error) => {
+      console.error("Error en onSnapshot:", error);
+      setStatus(`Error de conexión con Firestore: ${error.message}`, "error");
+    }
+  );
+}
 
 searchFormEl.addEventListener("submit", handleSearch);
-
-btnImportJsonEl.addEventListener("click", () => jsonFileInputEl.click());
-btnExportJsonEl.addEventListener("click", downloadJsonFile);
-
-jsonFileInputEl.addEventListener("change", async (e) => {
-  const file = e.target.files?.[0];
-  if (!file) return;
-  try {
-    const text = await file.text();
-    const parsed = JSON.parse(text);
-    if (!Array.isArray(parsed)) throw new Error("Formato inválido");
-    pokemonData = parsed;
-    persistState();
-    buildGrid();
-    updateCounter(true);
-    setStatus(`Importado ${file.name} (${pokemonData.length} elementos).`, "success");
-  } catch (err) {
-    setStatus(`Error al leer el archivo JSON: ${err.message}`, "error");
-  } finally {
-    jsonFileInputEl.value = "";
-  }
-});
-
-(async function init() {
-  await loadInitialData();
-  buildGrid();
-  updateCounter(false);
-})();
+subscribeToFirestore();
