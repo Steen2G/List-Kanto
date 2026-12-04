@@ -41,7 +41,41 @@
   <button type="button" class="btn-ghost" id="btnLogout" hidden>Cerrar sesión</button>
 </div>
 
-        <!-- Modal de inicio de sesión -->
+        <form class="search-form" id="searchForm" autocomplete="off">
+          <div class="search-input-wrap">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input
+              type="text"
+              id="searchInput"
+              class="search-input"
+              placeholder="Buscar Pokémon (ej. Bulbasaur)..."
+              aria-label="Buscar Pokémon por nombre exacto"
+            />
+          </div>
+          <button type="submit" class="btn-submit" id="btnSubmit">ENVIAR</button>
+        </form>
+      </div>
+    </header>
+
+    <!-- Barra de estado / feedback -->
+    <div class="status-bar">
+      <span class="status-message" id="statusMessage">Cargando list_Kanto.json...</span>
+      <div class="file-actions">
+        <button type="button" class="btn-ghost" id="btnImportJson">Cargar JSON</button>
+        <button type="button" class="btn-ghost" id="btnExportJson">Descargar list_Kanto.json</button>
+        <input type="file" id="jsonFileInput" accept=".json,application/json" hidden />
+      </div>
+    </div>
+
+    <!-- Tablero de 151 recuadros -->
+    <main class="board-container">
+      <section class="pokedex-grid" id="pokedexGrid" aria-label="Tablero de 151 Pokémon de Kanto"></section>
+    </main>
+  </div>
+
+  <script type="module" src="app.js"></script>
+
+  <!-- Modal de inicio de sesión -->
 <div class="auth-modal-backdrop" id="authModal" hidden>
   <div class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
     <div class="auth-modal-header">
@@ -76,39 +110,5 @@
     </form>
   </div>
 </div>
-
-        <form class="search-form" id="searchForm" autocomplete="off">
-          <div class="search-input-wrap">
-            <span class="search-icon" aria-hidden="true">⌕</span>
-            <input
-              type="text"
-              id="searchInput"
-              class="search-input"
-              placeholder="Buscar Pokémon (ej. Bulbasaur)..."
-              aria-label="Buscar Pokémon por nombre exacto"
-            />
-          </div>
-          <button type="submit" class="btn-submit" id="btnSubmit">ENVIAR</button>
-        </form>
-      </div>
-    </header>
-
-    <!-- Barra de estado / feedback -->
-    <div class="status-bar">
-      <span class="status-message" id="statusMessage">Cargando list_Kanto.json...</span>
-      <div class="file-actions">
-        <button type="button" class="btn-ghost" id="btnImportJson">Cargar JSON</button>
-        <button type="button" class="btn-ghost" id="btnExportJson">Descargar list_Kanto.json</button>
-        <input type="file" id="jsonFileInput" accept=".json,application/json" hidden />
-      </div>
-    </div>
-
-    <!-- Tablero de 151 recuadros -->
-    <main class="board-container">
-      <section class="pokedex-grid" id="pokedexGrid" aria-label="Tablero de 151 Pokémon de Kanto"></section>
-    </main>
-  </div>
-
-  <script type="module" src="app.js"></script>
 </body>
 </html>
