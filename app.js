@@ -8,8 +8,13 @@ import {
   query,
   orderBy
 } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+import {
+  getAuth,
+  signInWithEmailAndPassword,
+  signOut,
+  onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
 
-// Reemplaza con los datos de tu app Web en Project settings -> Your apps
 const firebaseConfig = {
   apiKey: "TU_API_KEY",
   authDomain: "TU_PROYECTO.firebaseapp.com",
@@ -19,7 +24,6 @@ const firebaseConfig = {
   appId: "TU_APP_ID"
 };
 
-// Configuración modular por generación (puedes añadir johto, hoenn, etc. en el futuro)
 const GENERATIONS = {
   kanto: {
     title: "KANTO • 151 PRIMERA GENERACIÓN",
@@ -32,8 +36,6 @@ const params = new URLSearchParams(window.location.search);
 const activeGenKey = GENERATIONS[params.get("gen")] ? params.get("gen") : "kanto";
 const activeGen = GENERATIONS[activeGenKey];
 
-// Según el enunciado: al buscar el nombre exacto, "estado" pasa a false descubriendo imagen y nombre.
-// Si en tu JSON/Firestore true significa descubierto y false oculto, cambia IS_HIDDEN_WHEN_TRUE a false.
 const IS_HIDDEN_WHEN_TRUE = true;
 
 const gridEl = document.getElementById("pokedexGrid");
@@ -44,11 +46,89 @@ const searchInputEl = document.getElementById("searchInput");
 const statusMsgEl = document.getElementById("statusMessage");
 const bgImageEl = document.getElementById("bgImage");
 
+const authBadgeEl = document.getElementById("authBadge");
+const btnOpenLoginEl = document.getElementById("btnOpenLogin");
+const btnLogoutEl = document.getElementById("btnLogout");
+const authModalEl = document.getElementById("authModal");
+const btnCloseLoginEl = document.getElementById("btnCloseLogin");
+const loginFormEl = document.getElementById("loginForm");
+const loginEmailEl = document.getElementById("loginEmail");
+const loginPasswordEl = document.getElementById("loginPassword");
+const loginErrorEl = document.getElementById("loginError");
+
 const app = initializeApp(firebaseConfig);
 const db = getFirestore(app);
+const auth = getAuth(app);
 
+let currentUser = null;
 let pokemonData = [];
 const cardRefs = new Map();
+
+function canEditStates() {
+  return Boolean(currentUser);
+}
+
+function openLoginModal() {
+  loginErrorEl.textContent = "";
+  loginPasswordEl.value = "";
+  authModalEl.hidden = false;
+  loginEmailEl.focus();
+}
+
+function closeLoginModal() {
+  authModalEl.hidden = true;
+  loginErrorEl.textContent = "";
+}
+
+function syncAuthUI(user) {
+  currentUser = user;
+  if (user) {
+    authBadgeEl.textContent = `Editor: ${user.email}`;
+    authBadgeEl.classList.add("is-editor");
+    btnOpenLoginEl.hidden = true;
+    btnLogoutEl.hidden = false;
+  } else {
+    authBadgeEl.textContent = "Solo lectura";
+    authBadgeEl.classList.remove("is-editor");
+    btnOpenLoginEl.hidden = false;
+    btnLogoutEl.hidden = true;
+  }
+}
+
+onAuthStateChanged(auth, (user) => {
+  syncAuthUI(user);
+});
+
+btnOpenLoginEl.addEventListener("click", openLoginModal);
+btnCloseLoginEl.addEventListener("click", closeLoginModal);
+
+authModalEl.addEventListener("click", (e) => {
+  if (e.target === authModalEl) closeLoginModal();
+});
+
+btnLogoutEl.addEventListener("click", async () => {
+  try {
+    await signOut(auth);
+    setStatus("Sesión cerrada. El tablero está en modo solo lectura.", "normal");
+  } catch (err) {
+    setStatus(`Error al cerrar sesión: ${err.message}`, "error");
+  }
+});
+
+loginFormEl.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  loginErrorEl.textContent = "";
+  const email = loginEmailEl.value.trim();
+  const password = loginPasswordEl.value;
+
+  try {
+    await signInWithEmailAndPassword(auth, email, password);
+    closeLoginModal();
+    setStatus(`Sesión iniciada como ${email}. Ya puedes modificar estados.`, "success");
+  } catch (err) {
+    loginErrorEl.textContent = "Correo o contraseña incorrectos.";
+  }
+});
 
 function isCardHidden(estado) {
   return IS_HIDDEN_WHEN_TRUE ? Boolean(estado) : !Boolean(estado);
@@ -109,6 +189,12 @@ function renderCardContent(cardEl, item, animateReveal = false) {
   }
 }
 
+async function updatePokemonEstadoInFirestore(item) {
+  const docId = item._docId || String(item.numero).padStart(3, "0");
+  const docRef = doc(db, activeGen.collection, docId);
+  await updateDoc(docRef, { estado: item.estado });
+}
+
 function buildGrid() {
   gridEl.innerHTML = "";
   cardRefs.clear();
@@ -139,8 +225,13 @@ function buildGrid() {
 
     cardEl.addEventListener("contextmenu", async (e) => {
       e.preventDefault();
-      const currentlyHidden = isCardHidden(item.estado);
-      const nextRevealed = currentlyHidden;
+      if (!canEditStates()) {
+        setStatus("Inicia sesión para cambiar el estado de los recuadros.", "error");
+        openLoginModal();
+        return;
+      }
+
+      const nextRevealed = isCardHidden(item.estado);
       setRevealedState(item, nextRevealed);
       renderCardContent(cardEl, item, nextRevealed);
       updateCounter(true);
@@ -165,14 +256,14 @@ function buildGrid() {
   });
 }
 
-async function updatePokemonEstadoInFirestore(item) {
-  const docId = item._docId || String(item.numero).padStart(3, "0");
-  const docRef = doc(db, activeGen.collection, docId);
-  await updateDoc(docRef, { estado: item.estado });
-}
-
 async function handleSearch(e) {
   e.preventDefault();
+  if (!canEditStates()) {
+    setStatus("Inicia sesión para revelar Pokémon desde el buscador.", "error");
+    openLoginModal();
+    return;
+  }
+
   const queryText = searchInputEl.value.trim().toLowerCase();
   if (!queryText) {
     setStatus("Escribe el nombre exacto de un Pokémon para buscar.", "error");
