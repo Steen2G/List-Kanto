@@ -16,12 +16,12 @@ import {
 } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
 
 const firebaseConfig = {
-  apiKey: "TU_API_KEY",
-  authDomain: "TU_PROYECTO.firebaseapp.com",
-  projectId: "TU_PROYECTO",
-  storageBucket: "TU_PROYECTO.firebasestorage.app",
-  messagingSenderId: "TU_SENDER_ID",
-  appId: "TU_APP_ID"
+  apiKey: "AIzaSyAM_2Y_1iAanChnmBWREa29S8LFIq6ItPA",
+  authDomain: "pokemon-generations-30fbf.firebaseapp.com",
+  projectId: "pokemon-generations-30fbf",
+  storageBucket: "pokemon-generations-30fbf.firebasestorage.app",
+  messagingSenderId: "714134953892",
+  appId: "1:714134953892:web:d1164a573ff9f589be2b31"
 };
 
 const GENERATIONS = {
