@@ -46,6 +46,10 @@ const searchInputEl = document.getElementById("searchInput");
 const statusMsgEl = document.getElementById("statusMessage");
 const bgImageEl = document.getElementById("bgImage");
 
+const btnImportJsonEl = document.getElementById("btnImportJson");
+const btnExportJsonEl = document.getElementById("btnExportJson");
+const jsonFileInputEl = document.getElementById("jsonFileInput");
+
 const authBadgeEl = document.getElementById("authBadge");
 const btnOpenLoginEl = document.getElementById("btnOpenLogin");
 const btnLogoutEl = document.getElementById("btnLogout");
@@ -62,6 +66,7 @@ const auth = getAuth(app);
 
 let currentUser = null;
 let pokemonData = [];
+let unsubscribeFirestore = null;
 const cardRefs = new Map();
 
 function canEditStates() {
@@ -174,6 +179,7 @@ function renderCardContent(cardEl, item, animateReveal = false) {
     nameEl.textContent = "";
     imgEl.removeAttribute("src");
     imgEl.alt = "";
+    delete imgEl.dataset.loadedSrc;
   } else {
     nameEl.textContent = item.nombre;
     imgEl.alt = item.nombre;
@@ -231,6 +237,7 @@ function buildGrid() {
         return;
       }
 
+      const previousEstado = item.estado;
       const nextRevealed = isCardHidden(item.estado);
       setRevealedState(item, nextRevealed);
       renderCardContent(cardEl, item, nextRevealed);
@@ -246,6 +253,9 @@ function buildGrid() {
         );
       } catch (err) {
         console.error(err);
+        item.estado = previousEstado;
+        renderCardContent(cardEl, item, false);
+        updateCounter(false);
         setStatus(`Error al guardar en Firestore: ${err.message}`, "error");
       }
     });
@@ -282,6 +292,7 @@ async function handleSearch(e) {
     return;
   }
 
+  const previousEstado = match.estado;
   setRevealedState(match, true);
   const cardEl = cardRefs.get(match.numero);
   if (cardEl) {
@@ -297,11 +308,72 @@ async function handleSearch(e) {
     setStatus(`¡Descubierto #${String(match.numero).padStart(3, "0")} ${match.nombre}!`, "success");
   } catch (err) {
     console.error(err);
-    setStatus(`Revelado en pantalla, pero falló al guardar en Firestore: ${err.message}`, "error");
+    match.estado = previousEstado;
+    if (cardEl) renderCardContent(cardEl, match, false);
+    updateCounter(false);
+    setStatus(`Error al guardar en Firestore: ${err.message}`, "error");
   }
 }
 
+btnExportJsonEl?.addEventListener("click", () => {
+  const cleanExport = pokemonData.map(({ _docId, ...rest }) => rest);
+  const blob = new Blob([JSON.stringify(cleanExport, null, 2)], {
+    type: "application/json"
+  });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "list_Kanto.json";
+  a.click();
+  URL.revokeObjectURL(url);
+  setStatus("Archivo list_Kanto.json descargado.", "success");
+});
+
+btnImportJsonEl?.addEventListener("click", () => {
+  if (!canEditStates()) {
+    setStatus("Inicia sesión para aplicar un JSON a Firestore.", "error");
+    openLoginModal();
+    return;
+  }
+  jsonFileInputEl?.click();
+});
+
+jsonFileInputEl?.addEventListener("change", async (e) => {
+  const file = e.target.files?.[0];
+  if (!file) return;
+
+  try {
+    const text = await file.text();
+    const parsed = JSON.parse(text);
+    if (!Array.isArray(parsed)) {
+      throw new Error("El JSON debe ser un arreglo de Pokémon.");
+    }
+
+    let updatedCount = 0;
+    for (const entry of parsed) {
+      if (typeof entry.estado !== "boolean" || !entry.numero) continue;
+      const target = pokemonData.find((p) => Number(p.numero) === Number(entry.numero));
+      if (target && target.estado !== entry.estado) {
+        target.estado = entry.estado;
+        await updatePokemonEstadoInFirestore(target);
+        updatedCount++;
+      }
+    }
+
+    setStatus(`JSON procesado: ${updatedCount} Pokémon actualizados en Firestore.`, "success");
+  } catch (err) {
+    console.error(err);
+    setStatus(`Error al cargar JSON: ${err.message}`, "error");
+  } finally {
+    e.target.value = "";
+  }
+});
+
 function subscribeToFirestore() {
+  if (unsubscribeFirestore) {
+    unsubscribeFirestore();
+  }
+
   if (bgImageEl && activeGen.background) {
     bgImageEl.src = activeGen.background;
   }
@@ -309,7 +381,7 @@ function subscribeToFirestore() {
   setStatus(`Conectando con Firestore (${activeGen.collection})...`);
   const q = query(collection(db, activeGen.collection), orderBy("numero", "asc"));
 
-  onSnapshot(
+  unsubscribeFirestore = onSnapshot(
     q,
     (snapshot) => {
       const firstLoad = pokemonData.length === 0;

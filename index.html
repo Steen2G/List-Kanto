@@ -34,12 +34,11 @@
           <span class="counter-value" id="counterText">0/151 revelados</span>
         </div>
 
-        <!-- Dentro de .header-controls -->
-<div class="auth-controls" id="authControls">
-  <span class="auth-badge" id="authBadge">Solo lectura</span>
-  <button type="button" class="btn-ghost" id="btnOpenLogin">Iniciar sesión</button>
-  <button type="button" class="btn-ghost" id="btnLogout" hidden>Cerrar sesión</button>
-</div>
+        <div class="auth-controls" id="authControls">
+          <span class="auth-badge" id="authBadge">Solo lectura</span>
+          <button type="button" class="btn-ghost" id="btnOpenLogin">Iniciar sesión</button>
+          <button type="button" class="btn-ghost" id="btnLogout" hidden>Cerrar sesión</button>
+        </div>
 
         <form class="search-form" id="searchForm" autocomplete="off">
           <div class="search-input-wrap">
@@ -59,7 +58,7 @@
 
     <!-- Barra de estado / feedback -->
     <div class="status-bar">
-      <span class="status-message" id="statusMessage">Cargando list_Kanto.json...</span>
+      <span class="status-message" id="statusMessage">Conectando con Firestore...</span>
       <div class="file-actions">
         <button type="button" class="btn-ghost" id="btnImportJson">Cargar JSON</button>
         <button type="button" class="btn-ghost" id="btnExportJson">Descargar list_Kanto.json</button>
@@ -73,42 +72,42 @@
     </main>
   </div>
 
-  <script type="module" src="app.js"></script>
-
-  <!-- Modal de inicio de sesión -->
-<div class="auth-modal-backdrop" id="authModal" hidden>
-  <div class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
-    <div class="auth-modal-header">
-      <h2 id="loginTitle">Iniciar sesión</h2>
-      <button type="button" class="btn-close-modal" id="btnCloseLogin" aria-label="Cerrar">✕</button>
-    </div>
-    <p class="auth-modal-desc">Ingresa tu correo y contraseña para habilitar cambios en Firestore.</p>
-    <form class="auth-form" id="loginForm">
-      <label class="auth-label" for="loginEmail">Correo electrónico</label>
-      <input
-        type="email"
-        id="loginEmail"
-        class="auth-input"
-        placeholder="tu_correo@ejemplo.com"
-        required
-      />
-
-      <label class="auth-label" for="loginPassword">Contraseña</label>
-      <input
-        type="password"
-        id="loginPassword"
-        class="auth-input"
-        placeholder="••••••••"
-        required
-      />
-
-      <p class="auth-error" id="loginError" role="alert"></p>
-
-      <div class="auth-modal-actions">
-        <button type="submit" class="btn-submit" id="btnSubmitLogin">ENTRAR</button>
+  <!-- Modal de inicio de sesión (hijo directo de body) -->
+  <div class="auth-modal-backdrop" id="authModal" hidden>
+    <div class="auth-modal" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+      <div class="auth-modal-header">
+        <h2 id="loginTitle">Iniciar sesión</h2>
+        <button type="button" class="btn-close-modal" id="btnCloseLogin" aria-label="Cerrar">✕</button>
       </div>
-    </form>
+      <p class="auth-modal-desc">Ingresa tu correo y contraseña para habilitar cambios en Firestore.</p>
+      <form class="auth-form" id="loginForm">
+        <label class="auth-label" for="loginEmail">Correo electrónico</label>
+        <input
+          type="email"
+          id="loginEmail"
+          class="auth-input"
+          placeholder="tu_correo@ejemplo.com"
+          required
+        />
+
+        <label class="auth-label" for="loginPassword">Contraseña</label>
+        <input
+          type="password"
+          id="loginPassword"
+          class="auth-input"
+          placeholder="••••••••"
+          required
+        />
+
+        <p class="auth-error" id="loginError" role="alert"></p>
+
+        <div class="auth-modal-actions">
+          <button type="submit" class="btn-submit" id="btnSubmitLogin">ENTRAR</button>
+        </div>
+      </form>
+    </div>
   </div>
-</div>
+
+  <script type="module" src="app.js"></script>
 </body>
 </html>
