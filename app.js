@@ -26,14 +26,14 @@ const firebaseConfig = {
 
 const GENERATIONS = {
   kanto: {
-    title: "Johto • 100 SEGUNDA GENERACIÓN",
-    collection: "gen2_johto",
+    title: "Hoenn • 151 PRIMER GENERACIÓN",
+    collection: "gen1_Kanto",
     background: "assets/background.png"
   }
 };
 
 const params = new URLSearchParams(window.location.search);
-const activeGenKey = GENERATIONS[params.get("gen")] ? params.get("gen") : "johto";
+const activeGenKey = GENERATIONS[params.get("gen")] ? params.get("gen") : "kanto";
 const activeGen = GENERATIONS[activeGenKey];
 
 const IS_HIDDEN_WHEN_TRUE = true;
